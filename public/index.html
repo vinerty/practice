@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проектное агентство</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+
+<form id="login" method="post" action="/login">
+  <strong>Проектное агентство</strong>
+  <h1>Вход</h1>
+  <label>Логин<input name="login" required autofocus></label>
+  <label>Пароль<input name="password" type="password" required></label>
+  <button>Войти</button>
+</form>
+
+<main hidden>
+  <header>
+    <strong>Проектное агентство</strong>
+    <span id="profile"></span>
+    <button onclick="post('/logout')">Выйти</button>
+  </header>
+  <div class="row">
+    <h1>Задачи <small id="count"></small></h1>
+    <button id="create" onclick="edit()">Добавить задачу</button>
+  </div>
+  <div id="filters">
+    <select id="status" onchange="show()" aria-label="Статус">
+      <option value="">Все статусы</option>
+    </select>
+    <select id="worker" onchange="show()" aria-label="Исполнитель">
+      <option value="">Все исполнители</option>
+    </select>
+    <button onclick="resetFilters()">Сбросить</button>
+  </div>
+  <ul></ul>
+</main>
+
+<!-- В этой форме можно просматривать, создавать и менять задачи. -->
+<dialog>
+  <form id="editor" method="post" action="/save">
+    <h2></h2>
+    <input type="hidden" name="id">
+    <label>Название<input name="title" maxlength="120" required></label>
+    <label>Описание<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+    <label>Исполнитель<select name="worker" required></select></label>
+    <label>Статус<select name="status" required></select></label>
+    <div class="row">
+      <button type="button" id="remove" onclick="removeTask()">Удалить</button>
+      <button type="button" onclick="this.closest('dialog').close()">Закрыть</button>
+      <button id="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+</html>
+
